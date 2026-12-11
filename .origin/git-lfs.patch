@@ -1,8 +1,8 @@
 diff --git a/.origin/git-lfs.rb b/git-lfs.rb
-index f506e0c..de41fa3 100644
+index b1d9ef0..fe27268 100644
 --- a/.origin/git-lfs.rb
 +++ b/git-lfs.rb
-@@ -21,7 +21,6 @@ class GitLfs < Formula
+@@ -22,7 +22,6 @@ class GitLfs < Formula
      sha256 cellar: :any,                 x86_64_linux:      "16986c189e2c86839c171a8ce1d6d05baebf5bf34825cfbe6db5cf821306a308"
    end
  
@@ -10,7 +10,7 @@ index f506e0c..de41fa3 100644
    depends_on "go" => :build
  
    deny_network_access!
-@@ -35,13 +34,7 @@ class GitLfs < Formula
+@@ -36,13 +35,7 @@ class GitLfs < Formula
      ENV["VERSION"] = version
  
      system "make"

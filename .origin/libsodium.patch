@@ -1,5 +1,5 @@
 diff --git a/.origin/libsodium.rb b/libsodium.rb
-index 503c4fd..9f22f14 100644
+index a3adf0e..7fab151 100644
 --- a/.origin/libsodium.rb
 +++ b/libsodium.rb
 @@ -1,14 +1,14 @@

@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/cf7bb61aae5174facb850485e8e9915fff4155e4/Formula/w/watchman.rb
+url https://github.com/Homebrew/homebrew-core/blob/86062ead7ebed586b3ffda25787c184abe61a81f/Formula/w/watchman.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit cf7bb61aae5174facb850485e8e9915fff4155e4
-tree 8a9e68cfeae49653fc15e2a1cad4726898b9a4e4
+commit 86062ead7ebed586b3ffda25787c184abe61a81f
+tree e38e03b6e68e6754d76fd6cf367a88608b78b44f
 path Formula/w/watchman.rb
-blob 0cf96ea930e0adc6c3ae0b1e3e34c3784ac0bf61
-date 2026-10-27T20:20:38Z
-subject watchman: update 2026.10.26.00 bottle.
+blob f01d2f484ba687dc82a537761df3b99207bf1297
+date 2026-12-07T21:43:59Z
+subject watchman: update 2026.12.07.00 bottle.

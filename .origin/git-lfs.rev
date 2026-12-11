@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/992f71ee136a299466ad747cfcbd5a5c3582751c/Formula/g/git-lfs.rb
+url https://github.com/Homebrew/homebrew-core/blob/80cd2979175ffce12e0bb483dcbea3fededa420d/Formula/g/git-lfs.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit 992f71ee136a299466ad747cfcbd5a5c3582751c
-tree 690a80d2e3e01b65badf3703cda32e1e03ab4edf
+commit 80cd2979175ffce12e0bb483dcbea3fededa420d
+tree 5623ca415d517268add6844eaa4b24f709c9a373
 path Formula/g/git-lfs.rb
-blob f506e0cb31669bf9c5bbc5e053371f0c59f4646b
-date 2026-10-22T20:28:47Z
+blob b1d9ef0f28605879574aadf09e9044b27e9e8eb0
+date 2026-12-11T15:27:14Z
 subject git-lfs: update 3.8.1 bottle.

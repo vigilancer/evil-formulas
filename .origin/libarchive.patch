@@ -1,5 +1,5 @@
 diff --git a/.origin/libarchive.rb b/libarchive.rb
-index a537549..4003052 100644
+index 983ad53..190a92b 100644
 --- a/.origin/libarchive.rb
 +++ b/libarchive.rb
 @@ -1,14 +1,14 @@

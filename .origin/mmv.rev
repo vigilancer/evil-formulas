@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/96189fa43634db0d0c4f95d4818c61537fe70cd9/Formula/m/mmv.rb
+url https://github.com/Homebrew/homebrew-core/blob/10304be455214d840ca3371c139624b0e97344e3/Formula/m/mmv.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit 96189fa43634db0d0c4f95d4818c61537fe70cd9
-tree e15000914662bd69af1b18e6b0bd5e8c542befd1
+commit 10304be455214d840ca3371c139624b0e97344e3
+tree 24b05079a90f1d341906bbc3ab4be87e858c777b
 path Formula/m/mmv.rb
-blob a820b2aaf8afedfa06e9d97a846bfd37f4e79e97
-date 2026-11-01T18:09:26Z
-subject mmv: add `deny_network_access!`
+blob 8352cff47a43d17cb0847b997844219755cac8af
+date 2026-12-11T17:10:06Z
+subject mmv: update 2.10 bottle.

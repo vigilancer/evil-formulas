@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/b898e3f76f98f750daad042243c58a8dcfbd7025/Formula/e/entr.rb
+url https://github.com/Homebrew/homebrew-core/blob/ef3c6ac5e865378f0c8f6e65ff00e33a0cdd5548/Formula/e/entr.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit b898e3f76f98f750daad042243c58a8dcfbd7025
-tree 9a945d63392980172e4bbd92386c41aac9136973
+commit ef3c6ac5e865378f0c8f6e65ff00e33a0cdd5548
+tree 2f69d786e343d9bc25d962c7a9b194c2125f38b5
 path Formula/e/entr.rb
-blob c9964b04a7cf40898c6555973008b97e783e599b
-date 2026-10-01T22:23:56Z
+blob e069b48335ccae38c0bfe935ea03fce29073253c
+date 2026-12-11T14:48:44Z
 subject entr: update 5.9 bottle.

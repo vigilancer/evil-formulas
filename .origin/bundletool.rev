@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/08497f15b6b578dc7c651d610413d9261ee06837/Formula/b/bundletool.rb
+url https://github.com/Homebrew/homebrew-core/blob/75ab89721c999e6755054f865522626f5a1d07ae/Formula/b/bundletool.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit 08497f15b6b578dc7c651d610413d9261ee06837
-tree 8b43e1c11c421588b0e7f7e469204a876ee7979b
+commit 75ab89721c999e6755054f865522626f5a1d07ae
+tree 5f63fe9332e5fe8007011c853b6a3ba09872954e
 path Formula/b/bundletool.rb
-blob 8a75c94cc74c95ab5d62fb772b93c94c821aa59f
-date 2026-10-08T13:50:55Z
-subject bundletool: use new test resources.
+blob f3009c8df7a6375b033a79828f5cf230cd085b56
+date 2026-12-11T13:01:30Z
+subject bundletool: update 1.18.3 bottle.

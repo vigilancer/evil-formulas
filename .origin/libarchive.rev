@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/941e115dc78cc817698a16ab8fc2f183b713738b/Formula/lib/libarchive.rb
+url https://github.com/Homebrew/homebrew-core/blob/a2078df71e42fd7ab252c943d53de1432470b771/Formula/lib/libarchive.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit 941e115dc78cc817698a16ab8fc2f183b713738b
-tree bac1083052a5c0c904307b369b1da111381d5168
+commit a2078df71e42fd7ab252c943d53de1432470b771
+tree bf2b036315316d181b114503437faf5caa507ccd
 path Formula/lib/libarchive.rb
-blob a537549387d20b33d1dca874af1efc4b01270ba1
-date 2026-10-31T13:21:19Z
+blob 983ad53fe261716fefdf1525f2e1cd9c2f62664e
+date 2026-12-11T17:13:41Z
 subject libarchive: update 3.8.11 bottle.

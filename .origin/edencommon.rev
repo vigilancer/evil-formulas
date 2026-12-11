@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/92507c2ff0515a02bebff2c0df9dceddd19e433c/Formula/e/edencommon.rb
+url https://github.com/Homebrew/homebrew-core/blob/85a669ea85ede4caef02e944bc5ff1926b2c8ae7/Formula/e/edencommon.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit 92507c2ff0515a02bebff2c0df9dceddd19e433c
-tree 9b83ce1d7e26f1b137590433fa1f25b2a0e9c29a
+commit 85a669ea85ede4caef02e944bc5ff1926b2c8ae7
+tree c3b0da79eb4a87984eafa10bf2ff65238d1d7ecb
 path Formula/e/edencommon.rb
-blob c7280d8bf8e0a58c612d6c414adea14c47edd97e
-date 2026-10-27T20:20:37Z
-subject edencommon: update 2026.10.26.00 bottle.
+blob 965ca8c3171d3fff74d0a3ae717a78eeb3a71435
+date 2026-12-07T21:43:59Z
+subject edencommon: update 2026.12.07.00 bottle.

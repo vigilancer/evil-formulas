@@ -1,8 +1,8 @@
 diff --git a/.origin/edencommon.rb b/edencommon.rb
-index c7280d8..24f7dc9 100644
+index 965ca8c..bc7751e 100644
 --- a/.origin/edencommon.rb
 +++ b/edencommon.rb
-@@ -19,7 +19,6 @@ class Edencommon < Formula
+@@ -20,7 +20,6 @@ class Edencommon < Formula
    depends_on "fbthrift" => :build
    depends_on "gflags" => :build
    depends_on "glog" => :build
@@ -10,7 +10,7 @@ index c7280d8..24f7dc9 100644
    depends_on "mvfst" => :build
    depends_on "wangle" => :build
    depends_on "boost"
-@@ -37,7 +36,16 @@ class Edencommon < Formula
+@@ -40,7 +39,16 @@ class Edencommon < Formula
      inreplace test_cmakelists, /(gtest_discover_tests\(.*)\)/, "\\1 DISCOVERY_TIMEOUT 60)"
  
      # Avoid having to build FBThrift py library

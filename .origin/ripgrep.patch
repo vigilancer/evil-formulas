@@ -1,9 +1,9 @@
 diff --git a/.origin/ripgrep.rb b/ripgrep.rb
-index 2360cd6..144c113 100644
+index 8970b23..fc83209 100644
 --- a/.origin/ripgrep.rb
 +++ b/ripgrep.rb
-@@ -23,7 +23,6 @@ class Ripgrep < Formula
-     sha256 cellar: :any, x86_64_linux:      "b92a80402edd4e6fa17e9eb580d20e941c60787510c4ce2716fa53d2c6d4c432"
+@@ -21,7 +21,6 @@ class Ripgrep < Formula
+     sha256 cellar: :any, x86_64_linux:      "862724e6e257ef757dcdcd7c7484eca6c2ca8ca11575d600cdbf54a5dc1e757d"
    end
  
 -  depends_on "asciidoctor" => :build

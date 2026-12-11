@@ -1,8 +1,8 @@
 diff --git a/.origin/bundletool.rb b/bundletool.rb
-index 8a75c94..8ce21e9 100644
+index f3009c8..b49ca01 100644
 --- a/.origin/bundletool.rb
 +++ b/bundletool.rb
-@@ -9,8 +9,6 @@ class Bundletool < Formula
+@@ -10,8 +10,6 @@ class Bundletool < Formula
      sha256 cellar: :any_skip_relocation, all: "12d47cf60e022e6fd1130a87d77ceaae4c36220051f116c9d0b5392392ea56d6"
    end
  

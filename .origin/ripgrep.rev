@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/a20fa639cf8ec79ff0bbaa2c44f344cadc844a6d/Formula/r/ripgrep.rb
+url https://github.com/Homebrew/homebrew-core/blob/2af637b77a5795dd9d7f63445b07e0c9eb2b5218/Formula/r/ripgrep.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit a20fa639cf8ec79ff0bbaa2c44f344cadc844a6d
-tree 2e3f7b7f48a764c65abdda3b2220efb9b320a68a
+commit 2af637b77a5795dd9d7f63445b07e0c9eb2b5218
+tree a11fd9e9b451d1a2fa86cb7849386edfa3183e29
 path Formula/r/ripgrep.rb
-blob 2360cd6de75912505f0f151c365a95c6d838ec29
-date 2026-09-21T11:50:40Z
-subject ripgrep: use std_cargo_fetch_args
+blob 8970b2333ff797a3d33e8a97975d258991947ae2
+date 2026-11-23T00:23:05Z
+subject ripgrep: update 16.0.0 bottle.

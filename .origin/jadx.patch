@@ -1,8 +1,8 @@
 diff --git a/.origin/jadx.rb b/jadx.rb
-index 4abe542..30fbc15 100644
+index 97d97d9..ebf4990 100644
 --- a/.origin/jadx.rb
 +++ b/jadx.rb
-@@ -18,7 +18,6 @@ class Jadx < Formula
+@@ -17,7 +17,6 @@ class Jadx < Formula
    end
  
    depends_on "gradle" => :build
@@ -10,9 +10,9 @@ index 4abe542..30fbc15 100644
  
    resource "homebrew-test.apk", :test do
      url "https://raw.githubusercontent.com/facebook/redex/fa32d542d4074dbd485584413d69ea0c9c3cbc98/test/instr/redex-test.apk"
-@@ -30,9 +29,14 @@ class Jadx < Formula
- 
-     system "gradle", "clean", "dist"
+@@ -32,9 +31,14 @@ class Jadx < Formula
+     # `dist` also builds a macOS DMG with a bundled JRE
+     system "gradle", "clean", "pack"
      libexec.install Dir["build/jadx/*"]
 -    bin.install libexec/"bin/jadx"
 -    bin.install libexec/"bin/jadx-gui"

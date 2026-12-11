@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/b799f9b12d74b8c4a81438b4e53439f0719cbada/Formula/p/portaudio.rb
+url https://github.com/Homebrew/homebrew-core/blob/674262fbaeb0a88f646854c8d95c4809bbbada8a/Formula/p/portaudio.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit b799f9b12d74b8c4a81438b4e53439f0719cbada
-tree 4260568f0af0d21391c73d81fa9b367a54f05dec
+commit 674262fbaeb0a88f646854c8d95c4809bbbada8a
+tree 3e026fd78063ee01d2cce5ef4d953562155f4b18
 path Formula/p/portaudio.rb
-blob a8f6c6c527f4b9bcc82311cc6d30e05fd52656e3
-date 2026-10-30T10:25:07Z
-subject portaudio: add compatibility_version 1
+blob 6f8ea595e3fc4956dd893c5a5ebcf82018a2078b
+date 2026-11-27T14:05:35Z
+subject portaudio: add `manifest_sha256` to bottle block

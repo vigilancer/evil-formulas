@@ -1,8 +1,8 @@
 diff --git a/.origin/watchman.rb b/watchman.rb
-index 0cf96ea..a7ff333 100644
+index f01d2f4..ec9cd6c 100644
 --- a/.origin/watchman.rb
 +++ b/watchman.rb
-@@ -19,7 +19,6 @@ class Watchman < Formula
+@@ -20,7 +20,6 @@ class Watchman < Formula
    depends_on "cmake" => :build
    depends_on "cpptoml" => :build
    depends_on "gflags" => :build
@@ -10,21 +10,18 @@ index 0cf96ea..a7ff333 100644
    depends_on "libevent" => :build
    depends_on "mvfst" => :build
    depends_on "openssl@4" => :build
-@@ -50,6 +49,17 @@ class Watchman < Formula
-   end
+@@ -55,6 +54,14 @@ class Watchman < Formula
+       ENV["HOMEBREW_OPTFLAGS"] = Hardware::CPU.optimization_flags.fetch(Hardware.oldest_cpu)
+     end
  
-   def install
 +    # Unit tests are part of the default build and are the only users of googletest.
 +    inreplace "CMakeLists.txt" do |s|
-+      s.gsub! "find_package(GMock MODULE REQUIRED)\n" \
-+              "include_directories(${GMOCK_INCLUDEDIR} ${LIBGMOCK_INCLUDE_DIR})\n" \
-+              "include(GoogleTest)\n" \
-+              "enable_testing()\n",
-+              ""
++      s.gsub! "fb_find_or_fetch_gmock()\n", ""
++      s.gsub! "include_directories(${GMOCK_INCLUDEDIR} ${LIBGMOCK_INCLUDE_DIR})\n", ""
 +      s.gsub!(/\nlist\(APPEND testsupport_sources.*?target_link_libraries\(testsupport log string jansson third_party_deps\)\n/m, "\n")
 +      s.gsub!(/\nset\(tests\).*\z/m, "\n")
 +    end
 +
-     # Drop the `GlobPath` C++ type as its GPL-2.0 header is not mirrored to this repository
-     # https://github.com/facebook/watchman/issues/1355
-     inreplace "eden/fs/service/eden.thrift" do |s|
+     # NOTE: Setting `BUILD_SHARED_LIBS=ON` will generate DSOs for Eden libraries.
+     #       These libraries are not part of any install targets and have the wrong
+     #       RPATHs configured, so will need to be installed and relocated manually

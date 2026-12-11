@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/835eaf4f00c399f6f82e6afd93d4371b210825bf/Formula/g/gradle.rb
+url https://github.com/Homebrew/homebrew-core/blob/d2c21dc9ca30001cc0ef0b5d25e7667d8b531802/Formula/g/gradle.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit 835eaf4f00c399f6f82e6afd93d4371b210825bf
-tree 1d920c02292eeffbfa9775036571976126a1e1ac
+commit d2c21dc9ca30001cc0ef0b5d25e7667d8b531802
+tree c98092ff2b500f95bc8d75ed22c5f6fc39a221e2
 path Formula/g/gradle.rb
-blob 48e35faba84e9fce1f2ea7b1827bda827c4d7db1
-date 2026-10-30T09:14:07Z
-subject gradle: add compatibility_version 1
+blob dc7513c9860d8dac9987bab78c2f7bd306ebf99f
+date 2026-12-10T22:37:22Z
+subject gradle: update 9.9.4 bottle.

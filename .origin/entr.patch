@@ -1,5 +1,5 @@
 diff --git a/.origin/entr.rb b/entr.rb
-index c9964b0..b2c6a7c 100644
+index e069b48..e035de5 100644
 --- a/.origin/entr.rb
 +++ b/entr.rb
 @@ -1,14 +1,14 @@

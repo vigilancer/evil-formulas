@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/bc96184112611097f8cc0920e90309eb5626be57/Formula/lib/librist.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit bc96184112611097f8cc0920e90309eb5626be57
+tree a0dc43c173a61e5551af4882c5aa88088d28f659
+path Formula/lib/librist.rb
+blob 721eeb46cf1e453f54921a66c32edc37044690b4
+date 2026-12-08T18:20:01Z
+subject librist: update 0.2.21 bottle.

@@ -1,0 +1,65 @@
+diff --git a/.origin/openjdk@25.rb b/openjdk@25.rb
+index 416babd..e6a6d51 100644
+--- a/.origin/openjdk@25.rb
++++ b/openjdk@25.rb
+@@ -1,3 +1,39 @@
++# XcodeDefault's metal exits 1 until a separate Metal toolchain disk image is
++# mounted. OpenJDK configure calls `xcrun -sdk macosx metal` only when metal
++# is not on PATH, and that xcrun runs in the build sandbox, which cannot mount
++# the image. Satisfy runs outside the sandbox and mounts it; install then puts
++# the real metal on PATH so configure never asks xcrun.
++class MetalToolchainRequirement < Requirement
++  fatal true
++
++  satisfy(build_env: false) do
++    next true if self.class.metal_bin
++
++    Kernel.system("xcrun", "-find", "metal", out: File::NULL, err: File::NULL)
++    self.class.metal_bin
++  end
++
++  def self.metal_bin
++    home = Dir.home(ENV.fetch("USER"))
++    pattern = "#{home}/Library/Developer/DVTDownloads/MetalToolchain/mounts/*/Metal.xctoolchain/usr/bin/metal"
++    Dir.glob(pattern).find do |path|
++      File.executable?(path) && Kernel.system(path, "--version", out: File::NULL, err: File::NULL)
++    end
++  end
++
++  def message
++    <<~EOS
++      OpenJDK needs Apple's Metal toolchain mounted under ~/Library/Developer/DVTDownloads.
++      Install or repair it with:
++        xcodebuild -downloadComponent MetalToolchain
++    EOS
++  end
++
++  def display_s
++    "Metal toolchain"
++  end
++end
++
+ class OpenjdkAT25 < Formula
+   desc "Development kit for the Java programming language"
+   homepage "https://openjdk.org/"
+@@ -40,6 +76,7 @@ class OpenjdkAT25 < Formula
+ 
+   on_macos do
+     depends_on xcode: :build # for metal
++    depends_on MetalToolchainRequirement => :build
+   end
+ 
+   on_linux do
+@@ -138,6 +175,12 @@ class OpenjdkAT25 < Formula
+     end
+     args << "--with-extra-ldflags=#{ldflags.join(" ")}"
+ 
++    if OS.mac?
++      metal = MetalToolchainRequirement.metal_bin
++      odie "Metal toolchain is not mounted. Run: xcodebuild -downloadComponent MetalToolchain" if metal.nil?
++      ENV.prepend_path "PATH", File.dirname(metal)
++    end
++
+     system "bash", "configure", *args
+ 
+     ENV["MAKEFLAGS"] = "JOBS=#{ENV.make_jobs}"

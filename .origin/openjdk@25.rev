@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/465ba621a1c0897726d116afe4dd4e47d2f56b47/Formula/o/openjdk@25.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit 465ba621a1c0897726d116afe4dd4e47d2f56b47
+tree 536e5f386f947277995d6f4ddd31e27f4127131d
+path Formula/o/openjdk@25.rb
+blob 416babd85cf353ab2f5a08126faf1a061f3b0c6f
+date 2026-12-13T00:01:42-05:00
+subject openjdk@25: restrict network access

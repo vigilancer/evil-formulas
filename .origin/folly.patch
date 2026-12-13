@@ -1,33 +1,53 @@
 diff --git a/.origin/folly.rb b/folly.rb
-index 9093143..a7d9273 100644
+index 9093143..56d2325 100644
 --- a/.origin/folly.rb
 +++ b/folly.rb
 @@ -39,6 +39,11 @@ class Folly < Formula
  
    deny_network_access!
  
-+  # Intel macOS: MathOperation_Simple.cpp is built with -mno-sse2, and the
-+  # macOS 15 SDK math.h then rejects _Float16. Rewrite that unused token in
-+  # this translation unit only so the scalar object stays scalar.
++  # Intel macOS: the AVX2/SSE2 fallback objects are built with -mno-sse2, and
++  # the macOS 15 SDK math.h then rejects _Float16. Those stubs do not use the
++  # type; rename it so they stay scalar.
 +  patch :DATA
 +
    def install
      args = %w[
        -DFOLLY_USE_JEMALLOC=OFF
-@@ -75,3 +80,16 @@ class Folly < Formula
+@@ -75,3 +80,36 @@ class Folly < Formula
      system "./test"
    end
  end
 +
 +__END__
-+diff --git a/folly/crypto/detail/MathOperation_Simple.cpp b/folly/crypto/detail/MathOperation_Simple.cpp
-+--- a/folly/crypto/detail/MathOperation_Simple.cpp
-++++ b/folly/crypto/detail/MathOperation_Simple.cpp
-+@@ -15,5 +15,7 @@
-+  */
++diff --git a/folly/crypto/detail/CMakeLists.txt b/folly/crypto/detail/CMakeLists.txt
++--- a/folly/crypto/detail/CMakeLists.txt
+++++ b/folly/crypto/detail/CMakeLists.txt
++@@ -59,6 +59,14 @@
++       -mno-avx2
++       -mno-sse2
++   )
+++  if (APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+++    # macOS 15 SDK math.h rejects _Float16 in a -mno-sse2 translation unit.
+++    target_compile_options(
+++      folly_crypto_detail_math_operation_avx2_disable_obj
+++      PRIVATE
+++        "-D_Float16=float"
+++    )
+++  endif ()
++ endif ()
 + 
-+ // Implementation of the MathOperation<MathEngine::SIMPLE> template
-+ // specializations.
-++// macOS 15 SDK math.h declares _Float16, which Clang rejects with -mno-sse2.
-++#define _Float16 float
-+ #include <folly/crypto/detail/LtHashInternal.h>
++ folly_add_library(
++@@ -133,4 +141,12 @@
++       -mno-avx2
++       -mno-sse2
++   )
+++  if (APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+++    # macOS 15 SDK math.h rejects _Float16 in a -mno-sse2 translation unit.
+++    target_compile_options(
+++      folly_crypto_detail_math_operation_sse2_disable_obj
+++      PRIVATE
+++        "-D_Float16=float"
+++    )
+++  endif ()
++ endif ()

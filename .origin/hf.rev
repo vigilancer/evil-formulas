@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/f311d313b27b51e907bb635c00c2a0401d9d03e7/Formula/h/hf.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit f311d313b27b51e907bb635c00c2a0401d9d03e7
+tree 0f943ae7f88701f16e169e38f29d788a9cc32437
+path Formula/h/hf.rb
+blob 79e882920f242e9040eea5916b9a6705cf165254
+date 2026-12-11T22:48:16Z
+subject hf: update 2.7.0 bottle.

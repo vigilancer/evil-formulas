@@ -1,0 +1,16 @@
+diff --git a/.origin/hf.rb b/hf.rb
+index 79e8829..9db94b5 100644
+--- a/.origin/hf.rb
++++ b/hf.rb
+@@ -105,6 +105,11 @@ class Hf < Formula
+   allow_network_access! :build
+ 
+   def install
++    # pypi.org resets TLS on the Fastly addresses this network reaches first.
++    # Pip build isolation still has to download setuptools and the other backends.
++    # Other index that answered: https://mirrors.aliyun.com/pypi/simple
++    ENV["PIP_INDEX_URL"] = "https://pypi.tuna.tsinghua.edu.cn/simple"
++
+     venv = virtualenv_install_with_resources(without: "hf-xet")
+ 
+     resource("hf-xet").stage do

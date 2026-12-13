@@ -1,46 +1,46 @@
-# Оверлеи
+# Overlays
 
-Сверка с homebrew-core `f805fc31c607` от 2026-12-13. Формул 21. Ни одна не совпадает с апстримом, снимать оверлей нечего.
+Checked against homebrew-core `f805fc31c607` on 2026-12-13. 21 formulae. None match upstream, so there is no overlay to drop.
 
-`brew` берёт файл в корне репозитория. `.origin/<имя>.rb` — снимок апстрима, `.patch` — diff к нему, `.rev` — коммит homebrew-core, с которого снимок снят.
+`brew` reads the file at the repository root. `.origin/<name>.rb` is the upstream snapshot, `.patch` is the diff against it, and `.rev` is the homebrew-core commit that snapshot was taken from.
 
-У трёх снимков апстрим с тех пор поменял только `manifest_sha256` бутылки. Оверлей это не подхватил, поэтому в diff есть старая сумма: `libsodium`, `portaudio`, `ripgrep`. На смысл правки это не влияет.
+On three snapshots, upstream has since changed only the bottle `manifest_sha256`. The overlay did not pick that up, so the diff still has the old checksum: `libsodium`, `portaudio`, `ripgrep`. That does not change what the edit does.
 
-## Свой Java, не Homebrew `openjdk`
+## Your own Java, not Homebrew `openjdk`
 
-Апстрим ставит скрипт с `JAVA_HOME` от формулы `openjdk`.
+Upstream installs a script whose `JAVA_HOME` comes from the `openjdk` formula.
 
-- `apktool`, `bfg` — зависимость снята. Скрипт запускает `java` из `JAVA_HOME`, если он задан, иначе `java` из `PATH`.
-- `jadx` — то же для `jadx` и `jadx-gui`: вызов бинарников из `libexec`, без `env_script` на Homebrew Java.
-- `gradle` — `openjdk@25` вместо `openjdk`, без формулы `gradle-completion`.
-- `bundletool` — снята только зависимость `openjdk`. Скрипт по-прежнему пишет `write_jar_script`, то есть прописывает `JAVA_HOME` Homebrew. Это слабее, чем обёртки выше.
+- `apktool`, `bfg` — the dependency is removed. The script runs `java` from `JAVA_HOME` when it is set, otherwise `java` from `PATH`.
+- `jadx` — the same for `jadx` and `jadx-gui`: the binaries in `libexec` are invoked directly, with no `env_script` for Homebrew Java.
+- `gradle` — `openjdk@25` instead of `openjdk`, and no `gradle-completion` formula.
+- `bundletool` — only the `openjdk` dependency is removed. The script still calls `write_jar_script`, which sets Homebrew `JAVA_HOME`. That is weaker than the wrappers above.
 
-## Не собирать тесты и man-страницы
+## Skip tests and man pages
 
-Тяжёлые build-зависимости, которые нужны только ради документации или тестов самой формулы.
+Heavy build dependencies that exist only for the formula's own docs or tests.
 
-- `abseil` — без test helpers и `googletest`.
-- `edencommon` — из CMake убраны GMock, GoogleTest и каталоги тестов. Строка про Python-часть FBThrift есть и в апстриме.
-- `watchman` — тесты вырезаны из `CMakeLists.txt`, чтобы не тянуть `googletest`.
-- `eza` — готовые man-страницы с релиза вместо сборки через `pandoc`.
-- `git-lfs`, `ripgrep` — без `asciidoctor` и без установки man. У `git-lfs` выкинут и HTML-доки.
-- `mmv` — снят `help2man`. В апстриме зависимость помечена «for patch», но сама формула `help2man` не вызывает.
+- `abseil` — no test helpers and no `googletest`.
+- `edencommon` — GMock, GoogleTest, and the test directories are removed from CMake. The line about the FBThrift Python part is already in upstream.
+- `watchman` — tests are cut out of `CMakeLists.txt` so the build does not pull in `googletest`.
+- `eza` — man pages shipped with the release, instead of building them with `pandoc`.
+- `git-lfs`, `ripgrep` — no `asciidoctor` and no man-page install. `git-lfs` also drops the HTML docs.
+- `mmv` — `help2man` is removed. Upstream marks that dependency "for patch", but the formula itself never runs `help2man`.
 
-## Другой адрес исходников
+## A different source URL
 
-Официальный хост в формуле заменён на GitHub или SourceForge. Версия та же, кроме `portaudio`: там другой архив и другая сумма.
+The official host in the formula is replaced with GitHub or SourceForge. The version stays the same, except `portaudio`, which uses a different archive and a different checksum.
 
-- `entr` — тег GitHub вместо `eradman.com`. Livecheck смотрит теги git, не страницу загрузок.
-- `libarchive` — релиз GitHub вместо `libarchive.org`. Livecheck: `github_latest`.
-- `libsodium` — релиз GitHub вместо `download.libsodium.org`. Livecheck: `github_latest`.
-- `mpg123` — только SourceForge. Адрес `mpg123.de` убран и как основной, и как зеркало. Livecheck по-прежнему ходит на `mpg123.de`.
-- `portaudio` — архив тега `v19.7.0` на GitHub вместо `files.portaudio.com`. Это не те же байты, что официальный `pa_stable_v190700_20210406.tgz`, поэтому сменилась и `sha256`. Livecheck: `github_latest`.
+- `entr` — a GitHub tag instead of `eradman.com`. Livecheck watches git tags, not the downloads page.
+- `libarchive` — a GitHub release instead of `libarchive.org`. Livecheck: `github_latest`.
+- `libsodium` — a GitHub release instead of `download.libsodium.org`. Livecheck: `github_latest`.
+- `mpg123` — SourceForge only. The `mpg123.de` URL is removed both as the primary source and as a mirror. Livecheck still hits `mpg123.de`.
+- `portaudio` — the `v19.7.0` tag archive on GitHub instead of `files.portaudio.com`. Those are not the same bytes as the official `pa_stable_v190700_20210406.tgz`, so `sha256` changed too. Livecheck: `github_latest`.
 
-## Сборка на этой машине
+## Building on this machine
 
-Этого в апстриме нет: бутылок для этих случаев Homebrew не гоняет.
+Upstream does not have this. Homebrew does not build bottles for these cases.
 
-- `folly` — на Intel macOS цели `math_operation_avx2_disable` и `math_operation_sse2_disable` собираются с `-mno-sse2`, и SDK macOS 15 отвергает `_Float16`. Патч добавляет им `-D_Float16=float`.
-- `hf` — `pypi.org` обрывает TLS на адресах Fastly, до которых сеть доходит первой. Pip при сборке ведётся на `https://pypi.tuna.tsinghua.edu.cn/simple`. Второй адрес, который тоже отвечал: `https://mirrors.aliyun.com/pypi/simple`. Через него реальная установка не прогонялась.
-- `librist` — тег `v0.2.21` сдвинулся 2026-12-09 (`6318ea2d`), архив GitLab больше не совпадает с суммой бутылки. В этом дереве защита `#if HAVE_MBEDTLS` уже есть, поэтому патч апстрима снят: он не накладывается.
-- `openjdk@25` — `configure` ищет `metal`. В Xcode это заглушка, пока не смонтирован отдельный Metal toolchain. Скрипт зовёт `xcrun metal` только если `metal` нет в PATH, а этот вызов идёт в песочнице сборки, которая образ смонтировать не может. Оверлей монтирует образ до песочницы и кладёт его `bin` в PATH.
+- `folly` — on Intel macOS the `math_operation_avx2_disable` and `math_operation_sse2_disable` targets are built with `-mno-sse2`, and the macOS 15 SDK rejects `_Float16`. The patch adds `-D_Float16=float` for those targets.
+- `hf` — `pypi.org` resets TLS on the Fastly addresses the network reaches first. The build points pip at `https://pypi.tuna.tsinghua.edu.cn/simple`. Another URL that also responded: `https://mirrors.aliyun.com/pypi/simple`. A real install was not run through that one.
+- `librist` — tag `v0.2.21` moved on 2026-12-09 (`6318ea2d`), so the GitLab archive no longer matches the bottle checksum. This tree already has the `#if HAVE_MBEDTLS` guard, so the upstream patch is dropped: it does not apply.
+- `openjdk@25` — `configure` looks for `metal`. In Xcode that binary is a stub until a separate Metal toolchain image is mounted. The script calls `xcrun metal` only when `metal` is not on `PATH`, and that call runs inside the build sandbox, which cannot mount the image. The overlay mounts the image before the sandbox and puts its `bin` on `PATH`.

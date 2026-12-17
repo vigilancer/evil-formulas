@@ -1,0 +1,66 @@
+diff --git a/.origin/tmux.rb b/tmux.rb
+index 03bd66e..26bed46 100644
+--- a/.origin/tmux.rb
++++ b/tmux.rb
+@@ -21,6 +21,13 @@ class Tmux < Formula
+     sha256 cellar: :any, x86_64_linux:      "f3086aac8e9bbcea175bee386c62485cf1e6d8c3a2b280328514ab2a3480c965"
+   end
+ 
++  pour_bottle? do
++    on_macos do
++      reason "The bottle has no embedded Info.plist, so local network access stays blocked inside tmux."
++      satisfy { false }
++    end
++  end
++
+   head do
+     url "https://github.com/tmux/tmux.git", branch: "master"
+ 
+@@ -48,6 +55,27 @@ class Tmux < Formula
+   def install
+     system "sh", "autogen.sh" if build.head?
+ 
++    if OS.mac?
++      # Local Network Privacy does not prompt for a Mach-O with no embedded Info.plist.
++      (buildpath/"Info.plist").write <<~XML
++        <?xml version="1.0" encoding="UTF-8"?>
++        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++        <plist version="1.0">
++        <dict>
++          <key>CFBundleIdentifier</key>
++          <string>com.github.tmux</string>
++          <key>CFBundleName</key>
++          <string>tmux</string>
++          <key>CFBundleVersion</key>
++          <string>#{version}</string>
++          <key>NSLocalNetworkUsageDescription</key>
++          <string>tmux needs access to the local network to manage terminal sessions.</string>
++        </dict>
++        </plist>
++      XML
++      ENV.append "LDFLAGS", "-Wl,-sectcreate,__TEXT,__info_plist,#{buildpath}/Info.plist"
++    end
++
+     args = %W[
+       --enable-sixel
+       --sysconfdir=#{etc}
+@@ -62,6 +90,7 @@ class Tmux < Formula
+ 
+     system "./configure", *args, *std_configure_args
+     system "make", "install"
++    system "/usr/bin/codesign", "-f", "-s", "-", bin/"tmux" if OS.mac?
+ 
+     pkgshare.install "example_tmux.conf"
+   end
+@@ -76,6 +105,11 @@ class Tmux < Formula
+   test do
+     system bin/"tmux", "-V"
+ 
++    if OS.mac?
++      assert_match "sectname __info_plist", shell_output("otool -l #{bin}/tmux")
++      assert_match "Identifier=com.github.tmux", shell_output("/usr/bin/codesign -dv #{bin}/tmux 2>&1")
++    end
++
+     require "pty"
+ 
+     socket = testpath/tap.user

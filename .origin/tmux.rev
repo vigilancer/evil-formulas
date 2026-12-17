@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/cdea4c985400fa87ccc2c4339fa0308b19832575/Formula/t/tmux.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit cdea4c985400fa87ccc2c4339fa0308b19832575
+tree ee524728004b5f2149058a8082b5e483641ec0d5
+path Formula/t/tmux.rb
+blob 03bd66e975e7aac7b752bcd70be9e97bb41c68c5
+date 2026-12-09T17:44:47Z
+subject tmux: update 3.8a bottle.

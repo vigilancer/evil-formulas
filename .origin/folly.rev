@@ -1,8 +1,8 @@
-url https://github.com/Homebrew/homebrew-core/blob/911946a969f13699ee3dfd46a6584ca703f89ae5/Formula/f/folly.rb
+url https://github.com/Homebrew/homebrew-core/blob/e5f2c53f5c417900127ac0cc5f5c0823bd858e23/Formula/f/folly.rb
 repo https://github.com/Homebrew/homebrew-core.git
-commit 911946a969f13699ee3dfd46a6584ca703f89ae5
-tree e31722cfea8ed9f8ac55ba45d82ed286d3f2685e
+commit e5f2c53f5c417900127ac0cc5f5c0823bd858e23
+tree 447aea3cbb234ae2401cd3756826712df4c8524b
 path Formula/f/folly.rb
-blob 909314363eb5c373fb92af5850de99274e104bb1
-date 2026-12-07T21:43:59Z
-subject folly: update 2026.12.07.00 bottle.
+blob c1cd36a4f83966684e139f839c94d7285aa30338
+date 2026-12-14T19:37:31Z
+subject folly: update 2026.12.14.00 bottle.

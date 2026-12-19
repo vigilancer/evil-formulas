@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/f5e1af52f9be82223a0143373a581a28785c9195/Formula/n/nnn.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit f5e1af52f9be82223a0143373a581a28785c9195
+tree 6d0e1bbd1cc0c3db465a108790ae8c6d0e52acdf
+path Formula/n/nnn.rb
+blob 79ee76e79524898c2a04ba3fd11d3330d0f2d7af
+date 2026-12-18T08:22:18Z
+subject Merge pull request #333192 from Homebrew/dependabot/github_actions/github-actions-4d871672df

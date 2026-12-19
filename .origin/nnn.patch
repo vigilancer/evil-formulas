@@ -1,0 +1,68 @@
+diff --git a/.origin/nnn.rb b/nnn.rb
+index 79ee76e..11d9b98 100644
+--- a/.origin/nnn.rb
++++ b/nnn.rb
+@@ -17,6 +17,11 @@ class Nnn < Formula
+     sha256 cellar: :any, x86_64_linux:      "219b9de054400d02c3d1d7b837f5a5c6ecda421c1e7c840e302a53495922e63c"
+   end
+ 
++  pour_bottle? do
++    reason "The bottle does not install nnn plugins."
++    satisfy { false }
++  end
++
+   depends_on "gnu-sed"
+   depends_on "ncurses"
+   depends_on "readline"
+@@ -31,6 +36,32 @@ class Nnn < Formula
+     fish_completion.install "misc/auto-completion/fish/nnn.fish"
+ 
+     pkgshare.install "misc/quitcd"
++    pkgshare.install "plugins"
++
++    # nnn reads plugins only from the user config dir, and postinstall cannot write there.
++    libexec.install bin/"nnn"
++    (bin/"nnn").write <<~SH
++      #!/bin/sh
++      plugdir="${XDG_CONFIG_HOME:-$HOME/.config}/nnn/plugins"
++      mkdir -p "$plugdir"
++      for src in "#{opt_pkgshare}/plugins/"* "#{opt_pkgshare}/plugins/".[!.]*; do
++        [ -e "$src" ] || continue
++        name=${src##*/}
++        [ "$name" = "README.md" ] && continue
++        # shortcut: copies only missing files, so a changed upstream plugin stays stale until the old file is removed
++        [ -e "$plugdir/$name" ] || cp -p "$src" "$plugdir/$name"
++      done
++      exec "#{opt_libexec}/nnn" "$@"
++    SH
++  end
++
++  def caveats
++    <<~EOS
++      Plugins are installed to:
++        #{opt_pkgshare}/plugins
++      and copied into ${XDG_CONFIG_HOME:-$HOME/.config}/nnn/plugins on the first run of nnn.
++      Existing files in that directory are kept.
++    EOS
+   end
+ 
+   test do
+@@ -40,6 +71,9 @@ class Nnn < Formula
+     # nnn 5.3 aborts if XDG_CONFIG_HOME is set but not an accessible directory
+     ENV["XDG_CONFIG_HOME"] = testpath
+ 
++    assert_path_exists pkgshare/"plugins/.npreview"
++    assert_predicate pkgshare/"plugins/preview-tui", :executable?
++
+     (testpath/"testdir").mkdir
+     PTY.spawn(bin/"nnn", testpath/"testdir") do |r, w, pid|
+       w.write "q"
+@@ -51,5 +85,8 @@ class Nnn < Formula
+       end
+       assert_match "~/testdir", output
+     end
++
++    assert_path_exists testpath/"nnn/plugins/.npreview"
++    assert_predicate testpath/"nnn/plugins/preview-tui", :executable?
+   end
+ end

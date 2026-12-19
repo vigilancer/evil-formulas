@@ -1,6 +1,6 @@
 # Overlays
 
-Checked against homebrew-core `f805fc31c607` on 2026-12-13. 22 formulae. None match upstream, so there is no overlay to drop.
+Checked against homebrew-core `f805fc31c607` on 2026-12-13. 23 formulae. None match upstream, so there is no overlay to drop.
 
 `brew` reads the file at the repository root. `.origin/<name>.rb` is the upstream snapshot, `.patch` is the diff against it, and `.rev` is the homebrew-core commit that snapshot was taken from.
 
@@ -45,3 +45,4 @@ Upstream does not have this. Homebrew does not build bottles for these cases.
 - `librist` — tag `v0.2.21` moved on 2026-12-09 (`6318ea2d`), so the GitLab archive no longer matches the bottle checksum. This tree already has the `#if HAVE_MBEDTLS` guard, so the upstream patch is dropped: it does not apply.
 - `openjdk@25` — `configure` looks for `metal`. In Xcode that binary is a stub until a separate Metal toolchain image is mounted. The script calls `xcrun metal` only when `metal` is not on `PATH`, and that call runs inside the build sandbox, which cannot mount the image. The overlay mounts the image before the sandbox and puts its `bin` on `PATH`.
 - `tmux` — macOS does not prompt for local network access from a Mach-O with no `Info.plist`. The build writes one (`com.github.tmux`, `NSLocalNetworkUsageDescription`) and links it in with `-Wl,-sectcreate,__TEXT,__info_plist`, then ad-hoc signs the binary. On macOS the bottle is not poured, because pouring skips that link. `utf8proc` stays enabled.
+- `nnn` — the source tarball already contains `plugins/`, but the formula does not install them. The overlay puts that directory in `pkgshare`. `nnn` reads plugins only from `${XDG_CONFIG_HOME:-$HOME/.config}/nnn/plugins`, and Homebrew postinstall cannot write to the real home directory, so the installed `nnn` is a wrapper: it copies missing plugin files into that config directory, then runs the real binary. Existing files are kept. The bottle is not poured, because it does not contain the plugins.

@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/d90aebb5dba3e37a9184b54660db19968d4d9dce/Formula/g/gdk-pixbuf.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit d90aebb5dba3e37a9184b54660db19968d4d9dce
+tree f0b18e810ee868592af6a96559d10ae3c987d8b4
+path Formula/g/gdk-pixbuf.rb
+blob ebe9a23af9d5ff036a8b5e33b9ea5b9233771c86
+date 2026-12-11T14:37:40Z
+subject gdk-pixbuf: update 2.44.8 bottle.

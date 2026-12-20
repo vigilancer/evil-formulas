@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/f1bd07c02a55a7676c78bbf14486af3af5f0bbb6/Formula/j/jpeg-xl.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit f1bd07c02a55a7676c78bbf14486af3af5f0bbb6
+tree 3fc8d5533e3904aaeeb26325cf0e1c15614f3d31
+path Formula/j/jpeg-xl.rb
+blob e5886faca02fe298c6db64eac5f8af16a24e0794
+date 2026-12-11T15:26:25Z
+subject jpeg-xl: update 0.13.0 bottle.

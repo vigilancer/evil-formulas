@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/1903bc76c761a162ea984845147c052d79e9cc74/Formula/c/chafa.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit 1903bc76c761a162ea984845147c052d79e9cc74
+tree c7340b4511bfbaa03606ec4c566a9997efcb4652
+path Formula/c/chafa.rb
+blob 26f40de7acee2566c87a87917d5a9a44f1cc8b58
+date 2026-12-11T13:03:37Z
+subject chafa: update 1.18.3_1 bottle.

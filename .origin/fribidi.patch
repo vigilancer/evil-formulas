@@ -1,0 +1,26 @@
+diff --git a/.origin/fribidi.rb b/fribidi.rb
+index 3c65402..e80c7d9 100644
+--- a/.origin/fribidi.rb
++++ b/fribidi.rb
+@@ -15,7 +15,6 @@ class Fribidi < Formula
+     sha256 cellar: :any, x86_64_linux:      "35a6b2a9fcfe67c0ac51736db8030c27d50e523cf77d83b89253735d7fae370d"
+   end
+ 
+-  depends_on "help2man" => :build
+   depends_on "pkgconf" => :build
+ 
+   deny_network_access!
+@@ -26,6 +25,13 @@ class Fribidi < Formula
+                           "--disable-silent-rules",
+                           "--prefix=#{prefix}",
+                           "--enable-static"
++    # all-am rebuilds bin/fribidi.1 with help2man; the release tarball already ships it.
++    man_rule = [
++      "$(top_srcdir)/missing --run help2man ./$< --no-info \\",
++      "--version-string=- -n \"$(shell ./$< --help | head -n 2 | tail -n 1)\" \\",
++      "--output=$@",
++    ].join("\n\t")
++    inreplace "bin/Makefile", man_rule, "test \"$(srcdir)\" = . || cp $(srcdir)/$@ $@"
+     system "make", "install"
+   end
+ 

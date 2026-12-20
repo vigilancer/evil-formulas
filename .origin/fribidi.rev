@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/7a972ac3693d949c7a3d0bb3666509201e4fa9c4/Formula/f/fribidi.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit 7a972ac3693d949c7a3d0bb3666509201e4fa9c4
+tree 447f4916ba7aae9424fb18be5baffb55e961cf4f
+path Formula/f/fribidi.rb
+blob 3c654021afcec1976673de0fd34dd7eaa6186f3e
+date 2026-12-11T14:38:49Z
+subject fribidi: update 1.0.18 bottle.

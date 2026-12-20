@@ -1,0 +1,25 @@
+diff --git a/.origin/jpeg-xl.rb b/jpeg-xl.rb
+index e5886fa..dc37082 100644
+--- a/.origin/jpeg-xl.rb
++++ b/jpeg-xl.rb
+@@ -20,11 +20,8 @@ class JpegXl < Formula
+     sha256 cellar: :any, x86_64_linux:      "5284759405feca44f4971bb81848fc0c19b4e034a4748950039d02eb00bf277f"
+   end
+ 
+-  depends_on "asciidoc" => :build
+   depends_on "cmake" => :build
+-  depends_on "docbook-xsl" => :build
+   depends_on "pkgconf" => [:build, :test]
+-  depends_on "sphinx-doc" => :build
+   depends_on "webp" => :build
+   depends_on "brotli"
+   depends_on "giflib"
+@@ -62,7 +59,7 @@ class JpegXl < Formula
+                     "-DJPEGXL_FORCE_SYSTEM_HWY=ON",
+                     "-DJPEGXL_ENABLE_DEVTOOLS=ON",
+                     "-DJPEGXL_ENABLE_DOXYGEN=OFF",
+-                    "-DJPEGXL_ENABLE_MANPAGES=ON",
++                    "-DJPEGXL_ENABLE_MANPAGES=OFF",
+                     "-DJPEGXL_ENABLE_JNI=OFF",
+                     "-DJPEGXL_ENABLE_JPEGLI=OFF",
+                     "-DJPEGXL_ENABLE_SKCMS=OFF",

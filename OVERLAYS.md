@@ -25,6 +25,9 @@ Heavy build dependencies that exist only for the formula's own docs or tests.
 - `eza` — man pages shipped with the release, instead of building them with `pandoc`.
 - `git-lfs`, `ripgrep` — no `asciidoctor` and no man-page install. `git-lfs` also drops the HTML docs.
 - `mmv` — `help2man` is removed. Upstream marks that dependency "for patch", but the formula itself never runs `help2man`.
+- `jpeg-xl` — `sphinx-doc`, `asciidoc`, and `docbook-xsl` are removed. The formula already sets `JPEGXL_ENABLE_DOXYGEN=OFF`, and Sphinx is only used by the Doxygen/readthedocs target. Man pages are disabled with `JPEGXL_ENABLE_MANPAGES=OFF`. `chafa` needs this overlay because it depends on `jpeg-xl`.
+- `gdk-pixbuf` — `docutils` is removed and man pages are disabled with `-Dman=false`.
+- `fribidi` — `help2man` is removed. The release tarball already ships `bin/fribidi.1`; the overlay copies that file instead of regenerating it.
 
 ## A different source URL
 
@@ -35,6 +38,7 @@ The official host in the formula is replaced with GitHub or SourceForge. The ver
 - `libsodium` — a GitHub release instead of `download.libsodium.org`. Livecheck: `github_latest`.
 - `mpg123` — SourceForge only. The `mpg123.de` URL is removed both as the primary source and as a mirror. Livecheck still hits `mpg123.de`.
 - `portaudio` — the `v19.7.0` tag archive on GitHub instead of `files.portaudio.com`. Those are not the same bytes as the official `pa_stable_v190700_20210406.tgz`, so `sha256` changed too. Livecheck: `github_latest`.
+- `chafa` — the GitHub release asset instead of `hpjansson.org`. The bytes and `sha256` are the same. Livecheck: `github_latest`.
 
 ## Building on this machine
 

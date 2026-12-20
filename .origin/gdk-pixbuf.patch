@@ -1,0 +1,21 @@
+diff --git a/.origin/gdk-pixbuf.rb b/gdk-pixbuf.rb
+index ebe9a23..5d895a8 100644
+--- a/.origin/gdk-pixbuf.rb
++++ b/gdk-pixbuf.rb
+@@ -17,7 +17,6 @@ class GdkPixbuf < Formula
+     sha256               x86_64_linux:      "13498f2cb02bb122c7befb4e3eaa4a79aca7d736f1c5cb68c85088fc70f37f24"
+   end
+ 
+-  depends_on "docutils" => :build # for rst2man
+   depends_on "gettext" => :build
+   depends_on "gobject-introspection" => :build
+   depends_on "meson" => :build
+@@ -48,7 +47,7 @@ class GdkPixbuf < Formula
+                                       "-Dnative_windows_loaders=false",
+                                       "-Dtests=false",
+                                       "-Dinstalled_tests=false",
+-                                      "-Dman=true",
++                                      "-Dman=false",
+                                       "-Dgtk_doc=false",
+                                       "-Dpng=enabled",
+                                       "-Dtiff=enabled",

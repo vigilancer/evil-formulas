@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/9189d8a2627acf8d9238803d283c9fbc5794e2c0/Formula/lib/libuv.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit 9189d8a2627acf8d9238803d283c9fbc5794e2c0
+tree d4afa2756437f7635505a0b7d153eaa1ebe318f3
+path Formula/lib/libuv.rb
+blob 25a6dc2b7b4d4c34103f7a887c8d7daab77c77a5
+date 2026-12-11T17:20:03Z
+subject libuv: update 1.53.0 bottle.

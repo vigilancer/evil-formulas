@@ -27,6 +27,7 @@ Heavy build dependencies that exist only for the formula's own docs or tests.
 - `mmv` — `help2man` is removed. Upstream marks that dependency "for patch", but the formula itself never runs `help2man`.
 - `jpeg-xl` — `sphinx-doc`, `asciidoc`, and `docbook-xsl` are removed. The formula already sets `JPEGXL_ENABLE_DOXYGEN=OFF`, and Sphinx is only used by the Doxygen/readthedocs target. Man pages are disabled with `JPEGXL_ENABLE_MANPAGES=OFF`. `chafa` needs this overlay because it depends on `jpeg-xl`.
 - `fish` — `sphinx-doc` is removed and docs are disabled with `-DWITH_DOCS=OFF`. The 4.10.0 source tarball no longer ships prebuilt man pages or HTML. Stable installs copy them from the official `fish-4.10.0.app.zip` release asset. HEAD has no matching zip, so a HEAD install has no man pages or HTML.
+- `libuv` — `sphinx-doc`, `python-setuptools`, and `sphinx-copybutton` are removed. The formula no longer runs `make -C docs man`. The 1.53.0 source tarball has no prebuilt man page. Stable installs copy `libuv.1` from the Homebrew `arm64_sequoia` bottle. HEAD has no matching bottle, so a HEAD install has no man page.
 - `gdk-pixbuf` — `docutils` is removed and man pages are disabled with `-Dman=false`.
 - `fribidi` — `help2man` is removed. The release tarball already ships `bin/fribidi.1`; the overlay copies that file instead of regenerating it.
 

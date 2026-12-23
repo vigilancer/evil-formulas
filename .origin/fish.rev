@@ -1,0 +1,8 @@
+url https://github.com/Homebrew/homebrew-core/blob/751e3f268537ac58e150bfb87ea949e8d6d48c16/Formula/f/fish.rb
+repo https://github.com/Homebrew/homebrew-core.git
+commit 751e3f268537ac58e150bfb87ea949e8d6d48c16
+tree b9ec00490be2736cdd1722c8660c9e5fe188476b
+path Formula/f/fish.rb
+blob e92719bae3d2a6a0bb7890aa4fd53976806419d1
+date 2026-12-22T00:29:17Z
+subject fish: update 4.10.0 bottle.

@@ -1,0 +1,58 @@
+diff --git a/.origin/fish.rb b/fish.rb
+index e92719b..0236522 100644
+--- a/.origin/fish.rb
++++ b/fish.rb
+@@ -23,9 +23,16 @@ class Fish < Formula
+ 
+   depends_on "cmake" => :build
+   depends_on "rust" => :build
+-  depends_on "sphinx-doc" => :build
+   depends_on "pcre2"
+ 
++  # The source tarball no longer ships built docs; the macOS app zip does.
++  stable do
++    resource "docs" do
++      url "https://github.com/fish-shell/fish-shell/releases/download/4.10.0/fish-4.10.0.app.zip"
++      sha256 "4d57140838d1f05701c67bce1282c8dde1fc7d1f6ba5693e9dfe8ac14229ceb1"
++    end
++  end
++
+   deny_network_access!
+ 
+   def fetch
+@@ -35,7 +42,7 @@ class Fish < Formula
+   def install
+     args = %W[
+       -DCMAKE_INSTALL_SYSCONFDIR=#{etc}
+-      -DWITH_DOCS=ON
++      -DWITH_DOCS=OFF
+       -Dextra_functionsdir=#{HOMEBREW_PREFIX}/share/fish/vendor_functions.d
+       -Dextra_completionsdir=#{HOMEBREW_PREFIX}/share/fish/vendor_completions.d
+       -Dextra_confdir=#{HOMEBREW_PREFIX}/share/fish/vendor_conf.d
+@@ -43,11 +50,26 @@ class Fish < Formula
+     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
+     system "cmake", "--build", "build"
+     system "cmake", "--install", "build"
++
++    # shortcut: HEAD has no matching release app zip, so HEAD installs without man pages and HTML
++    return if build.head?
++
++    resource("docs").stage do
++      docs = Pathname("Contents/Resources/base/usr/local/share")
++      man1.install docs.glob("man/man1/*")
++      (pkgshare/"man/man1").install docs.glob("fish/man/man1/*")
++      doc.install docs.glob("doc/fish/*")
++    end
+   end
+ 
+   test do
+     system bin/"fish", "-c", "echo"
+     output = shell_output("#{bin}/fish -c 'set --show fish_function_path'")
+     assert_match "#{HOMEBREW_PREFIX}/share/fish/vendor_functions.d", output
++    unless build.head?
++      assert_path_exists man1/"fish.1"
++      assert_path_exists pkgshare/"man/man1/abbr.1"
++      assert_path_exists doc/"index.html"
++    end
+   end
+ end
